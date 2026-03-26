@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #050505;
+  --color-obsidian-light: #0a0a0a;
+  --color-gold: #C9A84C;
+  --color-gold-dark: #A8893D;
+  --color-gold-light: #D4B95E;
+  --color-turquoise: #3AAFA9;
+  --color-turquoise-dark: #2B8A85;
+  --font-family-cinzel: 'Cinzel', serif;
+  --font-family-inter: 'Inter', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: #050505;
+  color: #e5e5e5;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+nav,
+section,
+footer {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.layout-shell {
+  width: min(1120px, calc(100% - clamp(2rem, 6vw, 8rem)));
+  margin-inline: auto;
+}
+
+@media (max-width: 639px) {
+  .layout-shell {
+    width: calc(100% - 2rem);
+  }
+}
+
+/* Ensure images are responsive (but not SVGs which use viewBox) */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Better touch targets on mobile */
+.tap-highlight-transparent {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Center the last orphan item in a 2-col grid (3 items) */
+.grid-center-orphan {
+  justify-items: center;
+}
+.grid-center-orphan > * {
+  width: 100%;
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .grid-center-orphan > *:last-child:nth-child(2n+1) {
+    grid-column: 1 / -1;
+    max-width: calc(50% - 0.75rem);
+  }
+}
+
+::selection {
+  background-color: rgba(201, 168, 76, 0.3);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 168, 76, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 168, 76, 0.5);
+}
